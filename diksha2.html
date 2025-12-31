@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🌙 Night Self-Care Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#05070d;
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+}
+
+/* Story size (export-ready 9:16) */
+.story{
+    width:360px;
+    height:640px;
+    background: linear-gradient(180deg,#0b0f1a,#020617);
+    border-radius:35px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 0 80px rgba(138,180,248,0.25);
+}
+
+/* Stars */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: drift linear infinite;
+}
+
+@keyframes drift{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(700px); }
+}
+
+/* Glow aura */
+.story::before{
+    content:"";
+    position:absolute;
+    inset:-20%;
+    background: radial-gradient(circle, rgba(138,180,248,0.25), transparent 60%);
+    animation: glow 6s ease-in-out infinite;
+}
+
+@keyframes glow{
+    0%,100%{ opacity:0.4; }
+    50%{ opacity:0.8; }
+}
+
+/* Content */
+.card{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 30px;
+    text-align:center;
+}
+
+/* Moon phases */
+.moon{
+    font-size:44px;
+    margin-bottom:20px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-12px); }
+}
+
+.quote{
+    font-family:'Playfair Display', serif;
+    font-size:22px;
+    line-height:1.6;
+    color:#e5e7eb;
+}
+
+.quote span{
+    color:#93c5fd;
+}
+
+.footer{
+    margin-top:30px;
+    font-size:13px;
+    letter-spacing:1px;
+    color:#9ca3af;
+}
+
+/* Tap hint */
+.tap{
+    position:absolute;
+    bottom:20px;
+    font-size:12px;
+    color:#6b7280;
+}
+</style>
+</head>
+<body>
+
+<div class="story" onclick="playSound()">
+    <div class="card">
+        <div class="moon" id="moon">🌑</div>
+
+        <div class="quote">
+            “I learned in <span>2025</span> that self-care is not spa days,  
+            it’s ignoring nonsense and sleeping whenever possible.”
+        </div>
+
+        <div class="footer">
+            quiet nights • soft life • healing vibes ✨
+        </div>
+
+        <div class="tap">tap for night sound 🌙</div>
+    </div>
+</div>
+
+<!-- Soft night sound -->
+<audio id="night">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1bfa4c8b7c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Stars generation */
+for(let i=0;i<70;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    s.style.animationDuration=(5+Math.random()*10)+"s";
+    document.querySelector(".story").appendChild(s);
+}
+
+/* Moon phases animation */
+const moons=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
+let m=0;
+setInterval(()=>{
+    document.getElementById("moon").innerText=moons[m];
+    m=(m+1)%moons.length;
+},2000);
+
+/* Night sound (user interaction required) */
+function playSound(){
+    const audio=document.getElementById("night");
+    audio.volume=0.4;
+    audio.play();
+}
+</script>
+
+</body>
+</html>
